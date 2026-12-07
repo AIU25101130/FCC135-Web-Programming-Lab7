@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    
+    <form onsubmit="displayRegistration(event)">
+        <label for="studentName">Student Name: </label>
+        <input type="text" id="studentName" required><br><br>
+        
+        <label for="studentId">Student ID: </label>
+        <input type="text" id="studentId" required><br><br>
+        
+        <label for="programme">Programme: </label>
+        <select id="programme" required>
+            <option value="FIA">FIA</option>
+            <option value="FIC">FIC</option>
+        </select><br><br>
+        
+        <button type="submit">Submit</button>
+    </form>
+    
+    <p id="result"></p>
+
+    <script>
+        function displayRegistration(event) {
+            event.preventDefault();
+            
+            
+            let name = document.getElementById("studentName").value;
+            let id = document.getElementById("studentId").value;
+            let programme = document.getElementById("programme").value;
+            
+           
+            document.getElementById("result").innerHTML = 
+                "Registration Successful! Welcome, " + name + 
+                " (ID: " + id + ") from the " + programme + " programme.";
+        }
+    </script>
+</body>
+</html>
